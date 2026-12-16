@@ -1,0 +1,26 @@
+﻿services:
+  couchdb:
+    image: couchdb:3
+    container_name: bdl_couchdb
+    ports:
+      - "5984:5984"
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: password123
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+    restart: unless-stopped
+
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    container_name: bdl_surrealdb
+    ports:
+      - "8000:8000"
+    command: start --user root --pass root123 rocksdb:/mydata/mydatabase.db
+    volumes:
+      - surrealdb_data:/mydata
+    restart: unless-stopped
+
+volumes:
+  couchdb_data:
+  surrealdb_data:
