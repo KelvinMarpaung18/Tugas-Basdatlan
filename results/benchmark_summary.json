@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-16T11:45:40Z",
+    "dataset_records": 100000,
+    "embedding_dim": 64,
+    "runs": 3,
+    "seed": 42,
+    "read_ops": 1000,
+    "query_ops": 100,
+    "update_ops": 500,
+    "vector_ops": 50,
+    "vector_docs": 5000,
+    "hnsw_config": "HNSW DIMENSION 64 TYPE F32 DIST COSINE EFC 40 M 8",
+    "top_k": 10,
+    "couchdb_image": "couchdb:3.4.2",
+    "surrealdb_image": "surrealdb/surrealdb:v2.1.4"
+  },
+  "couchdb": {
+    "bulk_load_s": {
+      "mean": 50.304,
+      "sd": 2.697
+    },
+    "bulk_throughput_ops_s": {
+      "mean": 1991.613,
+      "sd": 103.614
+    },
+    "ram_mb": {
+      "mean": 200.067,
+      "sd": 1.514
+    },
+    "disk_volume_mb": {
+      "mean": 113.467,
+      "sd": 0.569
+    },
+    "disk_db_mb": {
+      "mean": 91.89,
+      "sd": 0.0
+    },
+    "read": {
+      "mean_ms": {
+        "mean": 9.397,
+        "sd": 0.146
+      },
+      "p95_ms": {
+        "mean": 10.674,
+        "sd": 0.251
+      },
+      "p99_ms": {
+        "mean": 12.244,
+        "sd": 0.608
+      },
+      "throughput_ops_s": {
+        "mean": 106.407,
+        "sd": 1.671
+      }
+    },
+    "query_filter": {
+      "mean_ms": {
+        "mean": 135.909,
+        "sd": 1.156
+      },
+      "p95_ms": {
+        "mean": 153.078,
+        "sd": 3.772
+      },
+      "p99_ms": {
+        "mean": 160.003,
+        "sd": 1.863
+      },
+      "throughput_ops_s": {
+        "mean": 7.357,
+        "sd": 0.064
+      }
+    },
+    "update": {
+      "mean_ms": {
+        "mean": 84.57,
+        "sd": 0.976
+      },
+      "p95_ms": {
+        "mean": 90.808,
+        "sd": 2.299
+      },
+      "p99_ms": {
+        "mean": 96.109,
+        "sd": 4.35
+      },
+      "throughput_ops_s": {
+        "mean": 11.823,
+        "sd": 0.136
+      }
+    }
+  },
+  "surrealdb": {
+    "bulk_load_s": {
+      "mean": 76.294,
+      "sd": 3.707
+    },
+    "bulk_throughput_ops_s": {
+      "mean": 1312.74,
+      "sd": 62.241
+    },
+    "ram_mb": {
+      "mean": 1031.41,
+      "sd": 858.495
+    },
+    "disk_volume_mb": {
+      "mean": 514.467,
+      "sd": 414.161
+    },
+    "read": {
+      "mean_ms": {
+        "mean": 72.504,
+        "sd": 5.406
+      },
+      "p95_ms": {
+        "mean": 110.818,
+        "sd": 10.869
+      },
+      "p99_ms": {
+        "mean": 127.244,
+        "sd": 26.239
+      },
+      "throughput_ops_s": {
+        "mean": 13.843,
+        "sd": 0.99
+      }
+    },
+    "query_filter": {
+      "mean_ms": {
+        "mean": 309.143,
+        "sd": 74.406
+      },
+      "p95_ms": {
+        "mean": 431.904,
+        "sd": 172.604
+      },
+      "p99_ms": {
+        "mean": 520.903,
+        "sd": 249.026
+      },
+      "throughput_ops_s": {
+        "mean": 3.347,
+        "sd": 0.708
+      }
+    },
+    "update": {
+      "mean_ms": {
+        "mean": 79.778,
+        "sd": 7.856
+      },
+      "p95_ms": {
+        "mean": 120.292,
+        "sd": 21.142
+      },
+      "p99_ms": {
+        "mean": 138.387,
+        "sd": 39.486
+      },
+      "throughput_ops_s": {
+        "mean": 12.61,
+        "sd": 1.178
+      }
+    },
+    "vector_search": {
+      "mean_ms": {
+        "mean": 82.248,
+        "sd": 3.911
+      },
+      "p95_ms": {
+        "mean": 169.592,
+        "sd": 11.369
+      },
+      "p99_ms": {
+        "mean": 275.097,
+        "sd": 95.183
+      },
+      "throughput_ops_s": {
+        "mean": 12.093,
+        "sd": 0.559
+      },
+      "recall_at_k_pct": {
+        "mean": 90.667,
+        "sd": 0.833
+      },
+      "hnsw_build_s": {
+        "mean": 52.615,
+        "sd": 18.94
+      }
+    }
+  }
+}
