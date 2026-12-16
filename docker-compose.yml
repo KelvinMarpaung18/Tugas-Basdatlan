@@ -1,6 +1,6 @@
 ﻿services:
   couchdb:
-    image: couchdb:3
+    image: couchdb:3.4.2
     container_name: bdl_couchdb
     ports:
       - "5984:5984"
@@ -9,16 +9,21 @@
       COUCHDB_PASSWORD: password123
     volumes:
       - couchdb_data:/opt/couchdb/data
+    cpus: 2
+    mem_limit: 2g
     restart: unless-stopped
 
   surrealdb:
-    image: surrealdb/surrealdb:latest
+    image: surrealdb/surrealdb:v2.1.4
     container_name: bdl_surrealdb
+    user: root
     ports:
       - "8000:8000"
     command: start --user root --pass root123 rocksdb:/mydata/mydatabase.db
     volumes:
       - surrealdb_data:/mydata
+    cpus: 2
+    mem_limit: 2g
     restart: unless-stopped
 
 volumes:
