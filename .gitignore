@@ -5,3 +5,6 @@ venv/
 .env
 data/*.jsonl
 data/*.json
+~$*.docx
+.DS_Store
+Thumbs.db

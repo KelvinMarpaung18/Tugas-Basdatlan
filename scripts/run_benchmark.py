@@ -759,11 +759,14 @@ def print_summary_table(summary: dict[str, Any]) -> None:
     print(f"{'Bulk Load 100k (s)':<38} | {fmt_ms(c['bulk_load_s']):<17} | {fmt_ms(s['bulk_load_s']):<17}")
     print(f"{'Bulk Throughput (ops/s)':<38} | {fmt_ms(c['bulk_throughput_ops_s']):<17} | {fmt_ms(s['bulk_throughput_ops_s']):<17}")
     for label, key in (("Read by Key", "read"), ("Query Filter", "query_filter"), ("Update", "update")):
+        c_p95_p99 = f"{c[key]['p95_ms']['mean']:.2f} / {c[key]['p99_ms']['mean']:.2f}"
+        s_p95_p99 = f"{s[key]['p95_ms']['mean']:.2f} / {s[key]['p99_ms']['mean']:.2f}"
         print(f"{label + ' Mean (ms)':<38} | {fmt_ms(c[key]['mean_ms']):<17} | {fmt_ms(s[key]['mean_ms']):<17}")
-        print(f"{label + ' p95 / p99 (ms)':<38} | {c[key]['p95_ms']['mean']:.2f} / {c[key]['p99_ms']['mean']:.2f}   | {s[key]['p95_ms']['mean']:.2f} / {s[key]['p99_ms']['mean']:.2f}")
+        print(f"{label + ' p95 / p99 (ms)':<38} | {c_p95_p99:<17} | {s_p95_p99:<17}")
         print(f"{label + ' Throughput (ops/s)':<38} | {fmt_ms(c[key]['throughput_ops_s']):<17} | {fmt_ms(s[key]['throughput_ops_s']):<17}")
     vs = s["vector_search"]
-    print(f"{'Vector Top-10 Mean / p95 (ms)':<38} | {'Not Native':<17} | {vs['mean_ms']['mean']:.2f} / {vs['p95_ms']['mean']:.2f}")
+    vs_mean_p95 = f"{vs['mean_ms']['mean']:.2f} / {vs['p95_ms']['mean']:.2f}"
+    print(f"{'Vector Top-10 Mean / p95 (ms)':<38} | {'Not Native':<17} | {vs_mean_p95:<17}")
     print(f"{'Vector Recall@10 (%)':<38} | {'Not Native':<17} | {fmt_ms(vs['recall_at_k_pct']):<17}")
     print(f"{'Docker Volume Disk (MB)':<38} | {fmt_ms(c['disk_volume_mb']):<17} | {fmt_ms(s['disk_volume_mb']):<17}")
     print(f"{'Container RAM Usage (MB)':<38} | {fmt_ms(c['ram_mb']):<17} | {fmt_ms(s['ram_mb']):<17}")

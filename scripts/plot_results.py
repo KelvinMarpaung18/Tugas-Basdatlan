@@ -16,14 +16,20 @@ COLOR_SURREAL = "#0F766E"
 COLOR_ACCENT = "#D97706"
 
 
-def annotate_bars(ax, bars, fmt: str = "{:.1f}") -> None:
-    """Attach numeric labels above bar tops."""
-    for bar in bars:
+def annotate_bars(
+    ax,
+    bars,
+    fmt: str = "{:.1f}",
+    yerrs: list[float] | None = None,
+) -> None:
+    """Attach numeric labels above bar tops (accounting for error bars when given)."""
+    for idx, bar in enumerate(bars):
         height = bar.get_height()
+        offset_y = height + (yerrs[idx] if yerrs is not None else 0.0)
         ax.annotate(
             fmt.format(height),
-            xy=(bar.get_x() + bar.get_width() / 2.0, height),
-            xytext=(0, 4),
+            xy=(bar.get_x() + bar.get_width() / 2.0, offset_y),
+            xytext=(0, 5 if yerrs is not None else 4),
             textcoords="offset points",
             ha="center",
             va="bottom",
@@ -59,8 +65,8 @@ def plot_bulk_throughput(summary: dict) -> Path:
     ax1.set_title("Waktu Bulk Load 100.000 Record (Lebih Rendah Lebih Baik)")
     ax1.set_ylabel("Waktu (detik)")
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
-    ax1.set_ylim(0, max(bulk_means) * 1.25)
-    annotate_bars(ax1, bars1, "{:.2f}s")
+    ax1.set_ylim(0, max(m + s for m, s in zip(bulk_means, bulk_sds)) * 1.22)
+    annotate_bars(ax1, bars1, "{:.2f}s", yerrs=bulk_sds)
 
     # Right panel: Throughput (ops/s)
     ops_labels = ["Bulk Insert", "Read by Key", "Query Filter", "Update"]
